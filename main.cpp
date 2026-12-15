@@ -1,6 +1,7 @@
 #include <array>
 #include <cstdint>
 #include <iostream>
+#include <stack>
 
 std::array<uint8_t, 4096> memory{}; // RAM memory 4KB (4096) of unsigned 0-255 bits
 std::array<uint8_t, 16> V{}; // 16 8-Bit Registers V0 - VF
@@ -8,6 +9,17 @@ std::array<uint8_t, 16> V{}; // 16 8-Bit Registers V0 - VF
 std::uint16_t ic = 0; 
 std::uint16_t pc = 0x200; // Program counter, display current memory address
 std::uint8_t sc = 0; // Stack counter, tracks top of stack
+
+std::uint8_t frame_rate = 60;
+
+std::stack<uint8_t> subroutine;
+
+// Timers
+std::uint8_t delay_timer = 0, sound_timer = 0;
+
+// Frame Buffer
+const std::uint8_t frame_width = 64, frame_height = 32;
+std::array<std::array<bool, frame_height>, frame_width> frame_buffer{};
 
 void load_fonts() {
     std::array<uint8_t, 80> font_hex{
