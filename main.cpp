@@ -47,7 +47,16 @@ void load_fonts() {
 
 }
 
-int decode(uint16_t data) {
+int decode(uint16_t instruction) {
+    switch (instruction) {
+	case 0x00E0:
+	    for (size_t i = 0; i < frame_width; i++) {
+		for (size_t x = 0; x < frame_height; x++) {
+		    frame_buffer[i][x] = false;
+		}
+	    }
+	    break;
+    }
     return 0;
 }
 
