@@ -47,8 +47,16 @@ void load_fonts() {
 
 }
 
+int decode(uint16_t data) {
+    return 0;
+}
+
 int main() {
-    std::cout << "Hello World";
+    while (true) {
+	std::uint16_t instruction = (static_cast<uint8_t>(memory[pc]) << 8) | memory[pc + 1]; // concat 2 bits using bit shifting and bit OR
+	decode(instruction);
+    }
+
     return 0;
 }
 
